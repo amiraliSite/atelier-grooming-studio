@@ -11,18 +11,18 @@ export default function SalonHeader({ locale }: SalonHeaderProps) {
   const copy = UI_COPY[locale];
 
   return (
-    <header className="sticky top-0 z-40 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-sm border-b border-zinc-200 dark:border-zinc-800 transition-colors">
+    <header className="md:sticky md:top-0 z-40 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         <a
           href="#"
-          className="text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 rounded"
+          className="text-base sm:text-xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 rounded"
         >
           {copy.brand}
         </a>
 
         <nav
           aria-label={locale === 'fa' ? 'ناوبری اصلی' : 'Primary navigation'}
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-300"
+          className="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600 dark:text-zinc-300"
         >
           <a
             href="#showcase"

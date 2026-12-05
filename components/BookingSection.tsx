@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, AlertCircle } from 'lucide-react';
+import { CheckCircle2, AlertCircle, CalendarCheck } from 'lucide-react';
 import {
   BARBERS_DATA,
   SERVICES_DATA,
@@ -59,13 +59,13 @@ export default function BookingSection({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
-          {/* Left Info & Live Summary */}
+          {/* Left Summary */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
               <p className="text-sm font-semibold text-amber-700 dark:text-amber-400">
                 {copy.kicker}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-50">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
                 {copy.title}
               </h2>
               <p className="text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
@@ -73,17 +73,17 @@ export default function BookingSection({
               </p>
             </div>
 
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4">
-              <div className="flex items-center justify-between text-sm border-b border-zinc-100 dark:border-zinc-800 pb-3">
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 space-y-4">
+              <div className="flex items-center justify-between gap-4 text-sm border-b border-zinc-100 dark:border-zinc-800 pb-3.5">
                 <span className="text-zinc-500 dark:text-zinc-400">
                   {copy.serviceLabel}
                 </span>
-                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                <span className="font-semibold text-zinc-900 dark:text-zinc-100 text-end">
                   {selectedService[locale].title}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between text-sm border-b border-zinc-100 dark:border-zinc-800 pb-3">
+              <div className="flex items-center justify-between gap-4 text-sm border-b border-zinc-100 dark:border-zinc-800 pb-3.5">
                 <span className="text-zinc-500 dark:text-zinc-400">
                   {copy.barberLabel}
                 </span>
@@ -92,11 +92,23 @@ export default function BookingSection({
                 </span>
               </div>
 
-              <div className="flex items-center justify-between text-sm">
+              <div className="flex items-center justify-between gap-4 text-sm border-b border-zinc-100 dark:border-zinc-800 pb-3.5">
+                <span className="text-zinc-500 dark:text-zinc-400">
+                  {copy.dateLabel} / {copy.timeLabel}
+                </span>
+                <span
+                  dir="ltr"
+                  className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums"
+                >
+                  {date} · {timeSlot}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 text-sm">
                 <span className="text-zinc-500 dark:text-zinc-400">
                   {locale === 'fa' ? 'هزینه و زمان' : 'Rate & Duration'}
                 </span>
-                <span className="font-bold text-amber-700 dark:text-amber-400 tabular-nums">
+                <span className="font-extrabold text-amber-700 dark:text-amber-400 tabular-nums">
                   {locale === 'fa'
                     ? `${selectedService.priceFa} · ${selectedService.durationFa}`
                     : `${selectedService.priceEn} · ${selectedService.durationEn}`}
@@ -105,8 +117,8 @@ export default function BookingSection({
             </div>
           </div>
 
-          {/* Right Form Card */}
-          <div className="lg:col-span-7 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8">
+          {/* Right Form */}
+          <div className="lg:col-span-7 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8">
             {confirmedCode ? (
               <div className="py-6 space-y-5">
                 <div className="flex items-center gap-3 text-emerald-700 dark:text-emerald-400">
@@ -114,12 +126,15 @@ export default function BookingSection({
                   <h3 className="text-xl font-bold">{copy.confirmedTitle}</h3>
                 </div>
 
-                <div className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
+                <div className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300">
                   <p>
                     <strong className="text-zinc-900 dark:text-zinc-100">
                       {locale === 'fa' ? 'کد پیگیری: ' : 'Booking Reference: '}
                     </strong>
-                    <span dir="ltr" className="font-mono font-bold text-amber-700 dark:text-amber-400">
+                    <span
+                      dir="ltr"
+                      className="font-mono font-bold text-amber-700 dark:text-amber-400"
+                    >
                       {confirmedCode}
                     </span>
                   </p>
@@ -146,7 +161,7 @@ export default function BookingSection({
                 <button
                   type="button"
                   onClick={() => setConfirmedCode(null)}
-                  className="px-4 py-2.5 text-sm font-semibold rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 text-sm font-semibold rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
                 >
                   {copy.newBooking}
                 </button>
@@ -164,7 +179,7 @@ export default function BookingSection({
                       onChange={(e) => setName(e.target.value)}
                       placeholder={copy.namePlaceholder}
                       required
-                      className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
                     />
                   </label>
 
@@ -179,7 +194,7 @@ export default function BookingSection({
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder={copy.phonePlaceholder}
                       required
-                      className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                      className="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
                     />
                   </label>
                 </div>
@@ -192,7 +207,7 @@ export default function BookingSection({
                     <select
                       value={selectedServiceId}
                       onChange={(e) => onChangeService(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
                     >
                       {SERVICES_DATA.map((srv) => (
                         <option key={srv.id} value={srv.id}>
@@ -209,7 +224,7 @@ export default function BookingSection({
                     <select
                       value={selectedBarberId}
                       onChange={(e) => onChangeBarber(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
                     >
                       {BARBERS_DATA.map((b) => (
                         <option key={b.id} value={b.id}>
@@ -230,7 +245,7 @@ export default function BookingSection({
                       dir="ltr"
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                      className="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
                     />
                   </label>
 
@@ -244,7 +259,7 @@ export default function BookingSection({
                           key={slot}
                           type="button"
                           onClick={() => setTimeSlot(slot)}
-                          className={`py-2 text-xs font-mono font-medium rounded-lg border transition-colors tabular-nums cursor-pointer ${
+                          className={`py-2.5 text-xs font-mono font-semibold rounded-xl border transition-colors tabular-nums cursor-pointer ${
                             timeSlot === slot
                               ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-amber-500 dark:text-zinc-950 dark:border-amber-500'
                               : 'bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800'
@@ -266,7 +281,7 @@ export default function BookingSection({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder={copy.notesPlaceholder}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
                   />
                 </label>
 
@@ -279,9 +294,10 @@ export default function BookingSection({
 
                 <button
                   type="submit"
-                  className="w-full py-3 px-6 text-sm font-semibold rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 transition-colors cursor-pointer"
+                  className="w-full py-3.5 px-6 text-sm font-semibold rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  {copy.submit}
+                  <CalendarCheck className="w-4 h-4" />
+                  <span>{copy.submit}</span>
                 </button>
               </form>
             )}

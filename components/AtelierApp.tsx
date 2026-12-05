@@ -24,6 +24,8 @@ import MultiSectionSlider from '@/components/MultiSectionSlider';
 import ServicesCatalog from '@/components/ServicesCatalog';
 import MasterBarbers from '@/components/MasterBarbers';
 import BookingSection from '@/components/BookingSection';
+import SalonFooter from '@/components/SalonFooter';
+import MobileBottomNav from '@/components/MobileBottomNav';
 
 export default function AtelierApp() {
   const [locale, setLocale] = useState<Locale>('fa');
@@ -36,7 +38,6 @@ export default function AtelierApp() {
     BARBERS_DATA[0].id
   );
 
-  // Sync <html> lang, dir, and dark class seamlessly
   useEffect(() => {
     const html = document.documentElement;
     html.lang = locale;
@@ -84,7 +85,7 @@ export default function AtelierApp() {
       <SalonHeader locale={locale} />
 
       <main className="flex-1">
-        {/* Hero Section with Integrated Theme / Language Bar & Balanced Split */}
+        {/* Hero Section */}
         <section className="py-10 sm:py-16 lg:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             {/* Workspace Control Strip (Day/Night Theme, FA/EN Language, Replay Intro) */}
@@ -95,10 +96,11 @@ export default function AtelierApp() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {/* Day / Night Segmented Toggle */}
                 <div
                   role="group"
-                  aria-label={locale === 'fa' ? 'انتخاب تم نمایش' : 'Theme selector'}
+                  aria-label={
+                    locale === 'fa' ? 'انتخاب تم نمایش' : 'Theme selector'
+                  }
                   className="inline-flex items-center p-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg"
                 >
                   <button
@@ -127,7 +129,6 @@ export default function AtelierApp() {
                   </button>
                 </div>
 
-                {/* Bilingual FA / EN Toggle */}
                 <button
                   type="button"
                   onClick={() => setLocale((l) => (l === 'fa' ? 'en' : 'fa'))}
@@ -137,7 +138,6 @@ export default function AtelierApp() {
                   <span>{copy.controls.langSwitch}</span>
                 </button>
 
-                {/* Replay Pre-Entry Loader */}
                 <button
                   type="button"
                   onClick={() => setShowLoader(true)}
@@ -149,10 +149,10 @@ export default function AtelierApp() {
               </div>
             </div>
 
-            {/* 2-Column Split Hero */}
+            {/* 2-Column Editorial Hero Split */}
             <div className="grid lg:grid-cols-12 gap-10 items-stretch">
-              <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
+              <div className="lg:col-span-6 flex flex-col justify-center space-y-7">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.18]">
                   {copy.hero.headline}
                 </h1>
 
@@ -160,17 +160,17 @@ export default function AtelierApp() {
                   {copy.hero.subhead}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <a
                     href="#booking"
-                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 transition-colors whitespace-nowrap"
                   >
                     <span>{copy.hero.primaryCta}</span>
                   </a>
 
                   <a
                     href="#showcase"
-                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap"
                   >
                     <ArrowDown className="w-4 h-4" />
                     <span>{copy.hero.secondaryCta}</span>
@@ -179,15 +179,25 @@ export default function AtelierApp() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="relative h-full min-h-[300px] sm:min-h-[420px] rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-200 dark:bg-zinc-900">
-                  <Image
-                    src={HERO_IMAGE}
-                    alt={copy.brand}
-                    fill
-                    priority
-                    className="object-cover"
-                    referrerPolicy="no-referrer"
-                  />
+                <div className="relative h-full min-h-[320px] sm:min-h-[440px] rounded-3xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-200 dark:bg-zinc-900 p-1.5">
+                  <div className="relative w-full h-full rounded-[20px] overflow-hidden">
+                    <Image
+                      src={HERO_IMAGE}
+                      alt={copy.brand}
+                      fill
+                      priority
+                      className="object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5 flex items-end justify-between">
+                      <span className="text-xs sm:text-sm font-medium text-white">
+                        {copy.hero.photoTag}
+                      </span>
+                      <span className="font-mono text-xs text-amber-400">
+                        EST. 2017
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -197,9 +207,9 @@ export default function AtelierApp() {
               {copy.metrics.map((m, idx) => (
                 <div
                   key={idx}
-                  className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 space-y-1 transition-colors"
+                  className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 space-y-1.5 transition-colors"
                 >
-                  <span className="text-2xl font-extrabold text-zinc-900 dark:text-amber-400 tabular-nums block">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-amber-400 tabular-nums block">
                     {m.value}
                   </span>
                   <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-snug block">
@@ -210,6 +220,22 @@ export default function AtelierApp() {
             </div>
           </div>
         </section>
+
+        {/* Editorial Divider Ribbon */}
+        <div className="border-y border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 py-3.5 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-medium text-zinc-500 dark:text-zinc-400">
+            {copy.ribbon.map((item, idx) => (
+              <span key={idx} className="flex items-center gap-3 whitespace-nowrap">
+                <span>{item}</span>
+                {idx < copy.ribbon.length - 1 && (
+                  <span aria-hidden="true" className="text-amber-600 dark:text-amber-400">
+                    ·
+                  </span>
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
 
         <MultiSectionSlider locale={locale} />
         <ServicesCatalog
@@ -226,12 +252,14 @@ export default function AtelierApp() {
         />
       </main>
 
-      <footer className="bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 py-8 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-          <p>{copy.footer.note}</p>
-          <p>{copy.footer.address}</p>
-        </div>
-      </footer>
+      <SalonFooter
+        locale={locale}
+        theme={theme}
+        onChangeTheme={setTheme}
+        onToggleLocale={() => setLocale((l) => (l === 'fa' ? 'en' : 'fa'))}
+      />
+
+      <MobileBottomNav locale={locale} />
     </div>
   );
 }

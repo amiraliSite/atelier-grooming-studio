@@ -91,6 +91,20 @@ export const UI_COPY = {
       barbers: 'استادکاران',
       booking: 'رزرو نوبت',
     },
+    mobileNav: {
+      home: 'خانه',
+      showcase: 'گالری',
+      services: 'خدمات',
+      barbers: 'استادکاران',
+      booking: 'رزرو',
+    },
+    ribbon: [
+      'طراحی معماری مو',
+      'آیین حوله داغ و تیغ برنجی',
+      'فید سایه‌روشن میکرو',
+      'تراپی گیاهی کف سر',
+      'گریم تخصصی مراسم',
+    ],
     bookCta: 'رزرو آنلاین نوبت',
     controls: {
       dayMode: 'تم روز',
@@ -99,9 +113,9 @@ export const UI_COPY = {
       replayIntro: 'پخش دوباره ورود',
     },
     preloader: {
-      eyebrow: 'تاسیس ۱۳۹۶ · تهران و استودیو دیجیتال',
+      eyebrow: 'تاسیس ۱۳۹۶ · آتلیه معماری چهره',
       title: 'آتلیه پیرایش کیان',
-      subtitle: 'معماری چهره، دقت قیچی و آرامش آیین اصلاح مدرن',
+      subtitle: 'معماری چهره، دقت قیچی ژاپنی و آرامش آیین اصلاح مدرن',
       skip: 'ورود سریع',
     },
     hero: {
@@ -111,6 +125,7 @@ export const UI_COPY = {
         'در آتلیه کیان، هر اصلاح بر اساس آناتومی جمجمه، جنس مو و سبک زندگی شما طراحی می‌شود؛ ترکیبی از فیدهای مدرن، اصلاح ریش با حوله داغ و مراقبت پوست.',
       primaryCta: 'رزرو نوبت اختصاصی',
       secondaryCta: 'مشاهده اسلایدهای استایل',
+      photoTag: 'جردن · تهران — صندلی‌های اختصاصی استودیو',
     },
     metrics: [
       { value: '۸+ سال', label: 'سابقه تخصصی طراحی استایل و گریم' },
@@ -125,6 +140,8 @@ export const UI_COPY = {
         'هر فصل را ورق بزنید تا جزئیات تکنیک، زمان‌بندی اجرا و مراحل کار هر سرویس را به صورت تعاملی بررسی کنید.',
       prev: 'بخش قبلی',
       next: 'بخش بعدی',
+      autoPlayOn: 'پخش خودکار فعال',
+      autoPlayOff: 'پخش خودکار',
       zoom: 'بزرگ‌نمایی تصویر',
       closeLightbox: 'بستن تصویر',
       durationLabel: 'مدت اجرا',
@@ -141,6 +158,7 @@ export const UI_COPY = {
         beard: 'ریش و حوله داغ',
         care: 'مراقبت پوست و سر',
       },
+      featuredTag: 'انتخاب محبوب آتلیه',
       selectForBooking: 'انتخاب برای رزرو',
     },
     barbers: {
@@ -156,7 +174,7 @@ export const UI_COPY = {
       kicker: '۰۴. رزرو آنلاین صندلی',
       title: 'زمان اختصاصی خود را در آتلیه ثبت کنید',
       subhead:
-        'سرویس، استادکار و ساعت دلخواهتان را انتخاب کنید تا نوبت شما با پیامک و کد پیگیری ثبت شود.',
+        'سرویس، استادکار و ساعت دلخواهتان را انتخاب کنید تا نوبت شما با کد پیگیری ثبت شود.',
       nameLabel: 'نام و نام خانوادگی',
       namePlaceholder: 'مثلاً: امیرعلی محمدی',
       phoneLabel: 'شماره تماس',
@@ -175,8 +193,24 @@ export const UI_COPY = {
       validationError: 'لطفاً نام کامل و شماره تماس معتبر را وارد کنید.',
     },
     footer: {
-      note: 'آتلیه پیرایش کیان — طراحی‌شده با React و TypeScript با پشتیبانی کامل تم شب/روز و دوزبانه.',
-      address: 'تهران، جردن، خیابان گلستان، پلاک ۲۴ · همه‌روزه ۱۰ تا ۲۲',
+      ctaEyebrow: 'آماده تجربه‌ای متفاوت هستید؟',
+      ctaTitle: 'صندلی اختصاصی خود را در آتلیه کیان رزرو کنید',
+      ctaButton: 'تعیین وقت آنلاین',
+      manifesto:
+        'آتلیه پیرایش کیان تلفیقی از مهندسی فرم چهره، ابزارهای استریل استاندارد و آیین آرامش اصلاح کلاسیک در فضایی معماری‌شده است.',
+      navTitle: 'دسترسی سریع',
+      hoursTitle: 'ساعات پذیرش آتلیه',
+      hoursRows: [
+        { days: 'شنبه تا چهارشنبه', time: '۱۰:۰۰ – ۲۱:۰۰' },
+        { days: 'پنج‌شنبه', time: '۱۰:۰۰ – ۲۲:۰۰' },
+        { days: 'جمعه (با رزرو قبلی)', time: '۱۲:۰۰ – ۲۰:۰۰' },
+      ],
+      contactTitle: 'نشانی و ارتباط مستقیم',
+      address: 'تهران، جردن، خیابان گلستان، پلاک ۲۴، واحد آتلیه',
+      phone: '021-8840-2910',
+      instagram: '@kian.atelier',
+      hospitality: 'پارکینگ اختصاصی و پذیرایی اسپرسو برای مهمانان رزروشده',
+      copyright: '© ۱۴۰۵ آتلیه پیرایش کیان — پیاده‌سازی با React و TypeScript',
     },
   },
   en: {
@@ -187,6 +221,20 @@ export const UI_COPY = {
       barbers: 'Barbers',
       booking: 'Booking',
     },
+    mobileNav: {
+      home: 'Home',
+      showcase: 'Slides',
+      services: 'Services',
+      barbers: 'Barbers',
+      booking: 'Book',
+    },
+    ribbon: [
+      'Architectural Haircuts',
+      'Hot Towel & Straight Razor',
+      'Micro Skin Fade',
+      'Botanical Scalp Therapy',
+      'Event & Groom Prep',
+    ],
     bookCta: 'Book Appointment',
     controls: {
       dayMode: 'Day Mode',
@@ -207,6 +255,7 @@ export const UI_COPY = {
         'Every session at Kian Atelier pairs cranial proportion analysis with precision scissor work, straight-razor beard sculpting, and botanical scalp care.',
       primaryCta: 'Reserve Your Chair',
       secondaryCta: 'Explore Craft Slides',
+      photoTag: 'Jordan District, Tehran — Private Studio Stations',
     },
     metrics: [
       { value: '8+ yrs', label: 'Specialized facial styling & grooming craft' },
@@ -221,6 +270,8 @@ export const UI_COPY = {
         'Step through each chapter to inspect technique specs, session cadence, and studio craft in detail.',
       prev: 'Previous',
       next: 'Next Chapter',
+      autoPlayOn: 'Autoplay On',
+      autoPlayOff: 'Autoplay',
       zoom: 'Inspect Fullscreen',
       closeLightbox: 'Close Lightbox',
       durationLabel: 'Session Time',
@@ -237,6 +288,7 @@ export const UI_COPY = {
         beard: 'Beard & Shave',
         care: 'Scalp & Skin',
       },
+      featuredTag: 'Atelier Signature',
       selectForBooking: 'Select for Booking',
     },
     barbers: {
@@ -271,8 +323,24 @@ export const UI_COPY = {
       validationError: 'Please enter your full name and a valid phone number.',
     },
     footer: {
-      note: 'Kian Grooming Atelier — Built with React & TypeScript featuring bilingual RTL/LTR and dual theme.',
-      address: '24 Golestan St, Jordan District, Tehran · Daily 10:00 – 22:00',
+      ctaEyebrow: 'Ready for a Sharper Silhouette?',
+      ctaTitle: 'Reserve Your Private Chair at Kian Grooming Atelier',
+      ctaButton: 'Schedule Appointment',
+      manifesto:
+        'Kian Grooming Atelier blends cranial proportion tailoring, hospital-grade sterilization, and calm straight-razor rituals inside an architectural space.',
+      navTitle: 'Navigation',
+      hoursTitle: 'Studio Hours',
+      hoursRows: [
+        { days: 'Sat – Wed', time: '10:00 – 21:00' },
+        { days: 'Thursday', time: '10:00 – 22:00' },
+        { days: 'Friday (By Appt)', time: '12:00 – 20:00' },
+      ],
+      contactTitle: 'Studio & Contact',
+      address: '24 Golestan St, Jordan District, Tehran',
+      phone: '+98 21 8840 2910',
+      instagram: '@kian.atelier',
+      hospitality: 'Private parking & specialty espresso for booked guests',
+      copyright: '© 2026 Kian Grooming Atelier — Built with React & TypeScript',
     },
   },
 } as const;

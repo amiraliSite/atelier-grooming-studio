@@ -32,7 +32,7 @@ export default function MasterBarbers({
           <p className="text-sm font-semibold text-amber-700 dark:text-amber-400">
             {copy.kicker}
           </p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-zinc-50">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
             {copy.title}
           </h2>
           <p className="text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
@@ -40,35 +40,38 @@ export default function MasterBarbers({
           </p>
         </div>
 
-        {/* 3-in-a-row Grid */}
+        {/* 3-in-a-row Editorial Barbers Grid */}
         <div className="grid md:grid-cols-3 gap-6">
           {BARBERS_DATA.map((barber) => {
             const info = barber[locale];
             return (
               <article
                 key={barber.id}
-                className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 flex flex-col justify-between gap-6 transition-colors"
+                className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
               >
                 <button
                   type="button"
                   onClick={() => setActiveBarber(barber)}
-                  className="text-start space-y-5 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 rounded-xl"
+                  className="text-start space-y-5 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 rounded-2xl"
                 >
                   <div className="flex items-center gap-4">
                     {barber.image ? (
-                      <div className="relative w-24 h-24 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shrink-0 bg-zinc-200 dark:bg-zinc-800">
+                      <div className="relative w-24 h-24 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shrink-0 bg-zinc-200 dark:bg-zinc-800">
                         <Image
                           src={barber.image}
                           alt={info.name}
                           fill
-                          className="object-cover"
+                          className="object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-300"
                           referrerPolicy="no-referrer"
                         />
                       </div>
                     ) : (
-                      <div className="w-24 h-24 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-900 dark:bg-zinc-800 text-amber-400 flex items-center justify-center shrink-0">
+                      <div className="w-24 h-24 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-900 dark:bg-zinc-800 text-amber-400 flex flex-col items-center justify-center shrink-0">
                         <span className="font-mono text-2xl font-bold tracking-wider">
                           {barber.initials}
+                        </span>
+                        <span className="font-mono text-[10px] text-zinc-400 mt-0.5">
+                          ATELIER
                         </span>
                       </div>
                     )}
@@ -77,7 +80,7 @@ export default function MasterBarbers({
                       <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
                         {info.name}
                       </h3>
-                      <p className="text-xs font-medium text-zinc-600 dark:text-zinc-300">
+                      <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">
                         {info.role}
                       </p>
                       <p className="text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
@@ -86,7 +89,7 @@ export default function MasterBarbers({
                     </div>
                   </div>
 
-                  <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-7">
                     {info.bio}
                   </p>
                 </button>
@@ -116,16 +119,16 @@ export default function MasterBarbers({
           aria-modal="true"
           aria-label={activeBarber[locale].name}
           onClick={() => setActiveBarber(null)}
-          className="fixed inset-0 z-50 bg-black/75 p-4 flex items-center justify-center"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs p-4 flex items-center justify-center"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 space-y-6"
+            className="w-full max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 space-y-6"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-4">
                 {activeBarber.image ? (
-                  <div className="relative w-20 h-20 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 shrink-0">
+                  <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-700 shrink-0">
                     <Image
                       src={activeBarber.image}
                       alt={activeBarber[locale].name}
@@ -135,7 +138,7 @@ export default function MasterBarbers({
                     />
                   </div>
                 ) : (
-                  <div className="w-20 h-20 rounded-xl bg-zinc-900 dark:bg-zinc-800 text-amber-400 flex items-center justify-center shrink-0">
+                  <div className="w-20 h-20 rounded-2xl bg-zinc-900 dark:bg-zinc-800 text-amber-400 flex items-center justify-center shrink-0">
                     <span className="font-mono text-xl font-bold">
                       {activeBarber.initials}
                     </span>
@@ -165,7 +168,7 @@ export default function MasterBarbers({
               {activeBarber[locale].bio}
             </p>
 
-            <div className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 space-y-2 text-xs sm:text-sm">
+            <div className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
               <p className="text-zinc-700 dark:text-zinc-300">
                 <strong className="text-zinc-900 dark:text-zinc-100">
                   Signature:{' '}
@@ -187,7 +190,7 @@ export default function MasterBarbers({
                 setActiveBarber(null);
                 onSelectBarber(id);
               }}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 transition-colors cursor-pointer"
             >
               <CalendarCheck className="w-4 h-4" />
               <span>{copy.bookWith}</span>
